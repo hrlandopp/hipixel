@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYPIXEL - Guía de Funcionalidades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(180deg, #1a0033, #2d0047);
+            color: #f0e68c;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(90deg, rgba(42, 20, 80, 0.95), rgba(100, 50, 150, 0.95));
+            border-radius: 10px;
+            border: 3px solid #ff6b35;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ff6b35, 0 0 20px #f7931e;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            color: #ff6b35;
+            font-size: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f7931e;
+            padding-bottom: 0.5rem;
+        }
+
+        .section {
+            background: rgba(42, 20, 80, 0.7);
+            border: 2px solid #f7931e;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .code-block {
+            background: #0a0015;
+            border: 1px solid #aa2e7a;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #00ff00;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(170, 46, 122, 0.3), rgba(255, 107, 53, 0.2));
+            border: 2px solid #aa2e7a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #ff6b35;
+            background: linear-gradient(135deg, rgba(170, 46, 122, 0.5), rgba(255, 107, 53, 0.4));
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            color: #f0e68c;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background: #ff6b35;
+            color: #2d2d2d;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            background: #ff4500;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background: rgba(255, 107, 53, 0.2);
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .command {
+            display: inline-block;
+            background: #0a0015;
+            border: 1px solid #ff6b35;
+            padding: 0.5rem 1rem;
+            border-radius: 3px;
+            color: #00ff00;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #aa2e7a;
+            padding: 0.8rem;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(170, 46, 122, 0.3);
+            color: #ffd700;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(100, 50, 150, 0.2);
+        }
+
+        .warning {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 4px solid #ff6b35;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 3px;
+        }
+
+        .success {
+            background: rgba(0, 255, 0, 0.1);
+            border-left: 4px solid #00ff00;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 3px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid #ff6b35;
+            color: #f0e68c;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>◆ HYPIXEL ◆</h1>
+            <p>Guía de Funcionalidades y Características</p>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">Proyecto Web Profesional - Pixel Art Sunset</p>
+        </header>
+
+        <!-- Introducción -->
+        <section class="section">
+            <h2>🎮 Bienvenido a la Guía de HYPIXEL</h2>
+            <p>HYPIXEL es un proyecto web completo con estilo pixel art del atardecer. Esta página te muestra todas las características y funcionalidades disponibles.</p>
+            <div class="btn-group">
+                <button class="btn" onclick="window.open('index.html', '_blank')">
+                    <i class="fas fa-external-link-alt"></i> Abrir HYPIXEL
+                </button>
+            </div>
+        </section>
+
+        <!-- Características Principales -->
+        <section class="section">
+            <h2>✨ Características Principales</h2>
+            <div class="feature-list">
+                <div class="feature-card">
+                    <h3>🎨 Diseño Pixel Art</h3>
+                    <p>Estilo retro pixel art con paleta de colores sunset (atardecer) con gradientes hermosos.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎬 Animaciones</h3>
+                    <p>15+ animaciones CSS3 incluyendo pulse, bounce, glow y efectos hover avanzados.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Diseño completamente responsivo para desktop, tablet y mobile devices.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔀 Navegación Dinámica</h3>
+                    <p>Sistema de tabs dinámicos que cambian según la sección activa.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🛒 Carrito Simulado</h3>
+                    <p>Sistema de carrito completo con notificaciones visuales.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Interactividad</h3>
+                    <p>Búsqueda, filtrado, compartir en redes y más funcionalidades JS puras.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secciones -->
+        <section class="section">
+            <h2>📑 6 Secciones Principales</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sección</th>
+                        <th>Descripción</th>
+                        <th>Sub-secciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="highlight">INICIO</span></td>
+                        <td>Página principal con bienvenida y productos destacados</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">COMPONENTES</span></td>
+                        <td>Venta de hardware para PC (GPU, CPU, RAM, PSU, Storage)</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">ACCESORIOS</span></td>
+                        <td>Periféricos gamer (Teclados, Ratones, Auriculares, Monitores)</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">RECARGAS</span></td>
+                        <td>Recargas digitales para plataformas (Steam, Epic, PSN, Xbox, Nintendo)</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">TORNEOS</span></td>
+                        <td>Torneos de videojuegos con premios (Activos, Próximos, Resultados)</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">SOPORTE</span></td>
+                        <td>Centro de ayuda (FAQ, Problemas, Garantía, Contacto)</td>
+                        <td>4</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 1rem;"><strong>Total: 20+ secciones diferentes</strong></p>
+        </section>
+
+        <!-- Funcionalidades JavaScript -->
+        <section class="section">
+            <h2>⚙️ Funcionalidades JavaScript</h2>
+            <p>Abre la consola del navegador (F12) y prueba estos comandos:</p>
+
+            <h3 style="color: #ff6b35; margin-top: 1.5rem;">Comandos Disponibles:</h3>
+
+            <div class="code-block">
+// Ver estadísticas de la tienda<br>
+getShopStats()
+            </div>
+            <p>Retorna: objetos, usuarios, ventas totales, cantidad de torneos.</p>
+
+            <div class="code-block">
+// Filtrar productos por rango de precio<br>
+filterByPrice(100, 500)
+            </div>
+            <p>Muestra solo productos con precio entre $100 y $500.</p>
+
+            <div class="code-block">
+// Compartir en redes sociales<br>
+shareOnSocial("twitter")  // "facebook", "whatsapp"
+            </div>
+            <p>Abre ventana para compartir un producto en redes sociales.</p>
+
+            <div class="code-block">
+// Cambiar tema (oscuro/claro)<br>
+toggleTheme()
+            </div>
+            <p>Alterna entre modo oscuro y modo claro (guardado en localStorage).</p>
+
+            <div class="code-block">
+// Pantalla completa<br>
+toggleFullscreen()
+            </div>
+            <p>Activa/desactiva modo pantalla completa (F11).</p>
+
+            <div class="code-block">
+// Obtener recomendaciones personalizadas<br>
+getRecommendations("gamer")  // "budget", "streamer"
+            </div>
+            <p>Retorna productos recomendados según perfil.</p>
+
+            <div class="code-block">
+// Ver historial de búsqueda<br>
+getSearchHistory()
+            </div>
+            <p>Retorna búsquedas previas almacenadas.</p>
+
+            <div class="code-block">
+// Guardar búsqueda<br>
+saveSearch("RTX 4090")
+            </div>
+            <p>Guarda una búsqueda en el historial.</p>
+        </section>
+
+        <!-- Controles de Teclado -->
+        <section class="section">
+            <h2>⌨️ Controles de Teclado</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tecla</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="command">F11</span></td>
+                        <td>Pantalla completa</td>
+                    </tr>
+                    <tr>
+                        <td><span class="command">1-6</span></td>
+                        <td>Navegar a secciones (1=Inicio, 2=Componentes, etc)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="command">F12</span></td>
+                        <td>Abrir Consola del Desarrollador</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Paleta de Colores -->
+        <section class="section">
+            <h2>🎨 Paleta de Colores Sunset</h2>
+            <div class="grid-2">
+                <div>
+                    <h3 style="color: #ffd700; margin-bottom: 1rem;">Colores Principales:</h3>
+                    <div style="background: #1a0033; border: 2px solid #ff6b35; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px;">
+                        <strong style="color: #ffd700;">Púrpura Oscuro</strong><br>
+                        <span class="command">#1a0033</span>
+                    </div>
+                    <div style="background: #2d0047; border: 2px solid #ff6b35; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px;">
+                        <strong style="color: #ffd700;">Púrpura Medio</strong><br>
+                        <span class="command">#2d0047</span>
+                    </div>
+                    <div style="background: #aa2e7a; border: 2px solid #ff6b35; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px;">
+                        <strong style="color: #ffd700;">Púrpura Rosa</strong><br>
+                        <span class="command">#aa2e7a</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: #ffd700; margin-bottom: 1rem;">Colores Accent:</h3>
+                    <div style="background: #ff6b35; border: 2px solid #ffd700; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px; color: #2d2d2d;">
+                        <strong>Naranja Atardecer</strong><br>
+                        <span class="command" style="color: #2d2d2d;">#ff6b35</span>
+                    </div>
+                    <div style="background: #f7931e; border: 2px solid #ffd700; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px; color: #2d2d2d;">
+                        <strong>Naranja/Dorado</strong><br>
+                        <span class="command" style="color: #2d2d2d;">#f7931e</span>
+                    </div>
+                    <div style="background: #ffd700; border: 2px solid #ff6b35; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px; color: #2d2d2d;">
+                        <strong>Dorado Puro</strong><br>
+                        <span class="command" style="color: #2d2d2d;">#ffd700</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animaciones -->
+        <section class="section">
+            <h2>🎬 Animaciones Disponibles</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Animación</th>
+                        <th>Duración</th>
+                        <th>Dónde se usa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="highlight">pulse</span></td>
+                        <td>2s</td>
+                        <td>Productos destacados</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">bounce</span></td>
+                        <td>2s</td>
+                        <td>Tarjetas de productos</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">fadeIn</span></td>
+                        <td>0.5s</td>
+                        <td>Cambio de secciones</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">logoPulse</span></td>
+                        <td>1.5s</td>
+                        <td>Logo HYPIXEL</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">skyShift</span></td>
+                        <td>30s</td>
+                        <td>Fondo animado</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">pixelDrift</span></td>
+                        <td>40s</td>
+                        <td>Partículas pixel</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">titlePulse</span></td>
+                        <td>2s</td>
+                        <td>Títulos de secciones</td>
+                    </tr>
+                    <tr>
+                        <td><span class="highlight">slideIn/Out</span></td>
+                        <td>0.3s</td>
+                        <td>Notificaciones</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Estructura de Archivos -->
+        <section class="section">
+            <h2>📂 Estructura de Archivos</h2>
+            <div class="code-block">
+HiPixel/<br>
+├── index.html          # Página principal (500+ líneas)<br>
+├── styles.css          # Estilos completos (1000+ líneas)<br>
+├── script.js           # JavaScript interactivo (500+ líneas)<br>
+├── guide.html          # Esta página de guía<br>
+└── README.md           # Documentación completa
+            </div>
+        </section>
+
+        <!-- Estadísticas del Proyecto -->
+        <section class="section">
+            <h2>📊 Estadísticas del Proyecto</h2>
+            <div class="grid-2">
+                <div>
+                    <p><strong style="color: #ffd700;">Líneas de Código:</strong></p>
+                    <ul>
+                        <li>HTML: 500+ líneas</li>
+                        <li>CSS: 1000+ líneas</li>
+                        <li>JavaScript: 500+ líneas</li>
+                        <li><strong>Total: 2000+ líneas</strong></li>
+                    </ul>
+                </div>
+                <div>
+                    <p><strong style="color: #ffd700;">Contenido:</strong></p>
+                    <ul>
+                        <li>Secciones: 6 principales + 20+ sub-secciones</li>
+                        <li>Productos: 80+</li>
+                        <li>Animaciones: 15+</li>
+                        <li>Estilos: 100+</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips y Recomendaciones -->
+        <section class="section">
+            <h2>💡 Tips y Recomendaciones</h2>
+
+            <div class="success">
+                <strong>✓ Tip:</strong> Usa F12 para abrir la consola y experimenta con los comandos disponibles.
+            </div>
+
+            <div class="success">
+                <strong>✓ Tip:</strong> Intenta hacer hover en diferentes elementos para ver los efectos de transición.
+            </div>
+
+            <div class="success">
+                <strong>✓ Tip:</strong> Prueba en diferentes dispositivos para ver el diseño responsive.
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Nota:</strong> Todos los datos son simulados. Este es un proyecto de demostración visual sin backend.
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Nota:</strong> Los precios y productos son ficticios con fines demostrativos.
+            </div>
+        </section>
+
+        <!-- Navegación -->
+        <section class="section" style="text-align: center;">
+            <h2>🚀 ¿Listo para Explorar?</h2>
+            <p>Haz clic en el botón de abajo para abrir HYPIXEL en toda su gloria:</p>
+            <button class="btn" onclick="window.open('index.html', '_blank')" style="padding: 1.2rem 2.5rem; font-size: 1.1rem;">
+                <i class="fas fa-rocket"></i> ABRIR HYPIXEL COMPLETO
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 HYPIXEL - Tienda Gamer Premium</p>
+            <p>Proyecto Web Profesional con Pixel Art Sunset</p>
+            <p style="font-size: 0.85rem; margin-top: 1rem; color: #aa2e7a;">
+                Creado para demostración de habilidades en HTML, CSS y JavaScript
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto al hacer scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled > 100) {
+                document.body.style.background = 
+                    `linear-gradient(180deg, #1a0033 0%, #2d0047 ${Math.min(scrolled / 10, 100)}%)`;
+            }
+        });
+
+        // Hacer botones clickeables
+        console.log('%c 🎮 HYPIXEL GUIDE - Consola Activa 🎮', 'font-size: 18px; color: #ffd700; font-weight: bold;');
+        console.log('%c Prueba estos comandos:', 'color: #ff6b35; font-weight: bold;');
+        console.log('getShopStats() - Ver estadísticas');
+        console.log('filterByPrice(100, 500) - Filtrar por precio');
+        console.log('shareOnSocial("twitter") - Compartir en redes');
+    </script>
+</body>
+</html>

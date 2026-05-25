@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYPIXEL - Tienda Gamer Pixel Art</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Fondo animado de atardecer -->
+    <div class="sunset-background">
+        <div class="sky"></div>
+        <canvas id="particles-canvas"></canvas>
+        <div class="clouds"></div>
+        <div class="pixels"></div>
+    </div>
+
+    <!-- Header y Navegación -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="logo">◆ HYPIXEL ◆</h1>
+                <p class="tagline">Proveedor de Hardware de Alto Rendimiento</p>
+                <p class="developer-info">Desarrollado por Miguel Angel Poc Pop © 2026</p>
+            </div>
+            <nav class="navbar">
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link" data-section="inicio">INICIO</a></li>
+                    <li><a href="#componentes" class="nav-link" data-section="componentes">COMPONENTES</a></li>
+                    <li><a href="#accesorios" class="nav-link" data-section="accesorios">ACCESORIOS</a></li>
+                    <li><a href="#recargas" class="nav-link" data-section="recargas">RECARGAS</a></li>
+                    <li><a href="#torneos" class="nav-link" data-section="torneos">TORNEOS</a></li>
+                    <li><a href="#servicios" class="nav-link" data-section="servicios">SERVICIOS</a></li>
+                    <li><a href="#soporte" class="nav-link" data-section="soporte">SOPORTE</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <i class="fas fa-shopping-cart"></i>
+                <i class="fas fa-user"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tabs secundarios dinámicos -->
+    <div class="tabs-container">
+        <div class="tabs" id="tabsContainer"></div>
+    </div>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- INICIO -->
+        <section id="inicio" class="content-section active">
+            <div class="section-header">
+                <h2>SISTEMA CENTRAL HYPIXEL</h2>
+                <p>Su proveedor de infraestructura tecnológica</p>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h3>INFRAESTRUCTURA TECNOLÓGICA DE VANGUARDIA</h3>
+                    <p>Somos el principal proveedor de componentes de procesamiento, periféricos especializados y soluciones digitales. Todo el equipamiento necesario para optimizar su rendimiento computacional.</p>
+                </div>
+                <div class="hero-cards">
+                    <div class="feature-card">
+                        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                        <h4>Componentes PC</h4>
+                        <p>Hardware de última generación</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon"><i class="fas fa-headset"></i></div>
+                        <h4>Accesorios Gamer</h4>
+                        <p>Periféricos de precisión profesional</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon"><i class="fas fa-wallet"></i></div>
+                        <h4>Recargas Digitales</h4>
+                        <p>Créditos para ecosistemas digitales</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon"><i class="fas fa-trophy"></i></div>
+                        <h4>Torneos</h4>
+                        <p>Competiciones de alto nivel</p>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-products">
+                <h3>PRODUCTOS DESTACADOS</h3>
+                <div class="product-grid">
+                    <div class="product-card pulse">
+                        <div class="product-image">
+                            <img src="assets/images/componentes/rtx_4090.jpg" alt="RTX 4090 SUPER" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00d4ff?text=RTX+4090'">
+                        </div>
+                        <h4>RTX 4090 SUPER</h4>
+                        <p>Q 19,500.00</p>
+                    </div>
+                    <div class="product-card bounce">
+                        <div class="product-image">
+                            <img src="assets/images/accesorios/teclado_rgb.jpg" alt="Teclado RGB" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00d4ff?text=TECLADO+MECANICO'">
+                        </div>
+                        <h4>Teclado Mecánico RGB</h4>
+                        <p>Q 1,250.00</p>
+                    </div>
+                    <div class="product-card pulse">
+                        <div class="product-image">
+                            <img src="assets/images/accesorios/raton_gamer.jpg" alt="Ratón Gamer" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00d4ff?text=RATON+PRO'">
+                        </div>
+                        <h4>Ratón Gamer Pro</h4>
+                        <p>Q 700.00</p>
+                    </div>
+                    <div class="product-card bounce">
+                        <div class="product-image">
+                            <img src="assets/images/accesorios/monitor_240hz.jpg" alt="Monitor 240Hz" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00d4ff?text=MONITOR+240Hz'">
+                        </div>
+                        <h4>Monitor 240Hz 1440p</h4>
+                        <p>Q 4,680.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPONENTES PC -->
+        <section id="componentes" class="content-section">
+            <div class="section-header">
+                <h2>COMPONENTES PARA PC</h2>
+                <p>Hardware de última generación</p>
+            </div>
+            
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-tab="gpu">Tarjetas Gráficas</button>
+                <button class="sub-tab" data-tab="cpu">Procesadores</button>
+                <button class="sub-tab" data-tab="ram">Memoria RAM</button>
+                <button class="sub-tab" data-tab="psu">Fuentes de Poder</button>
+                <button class="sub-tab" data-tab="storage">Almacenamiento</button>
+            </div>
+
+            <div class="components-grid">
+                <!-- GPU -->
+                <div id="gpu" class="component-tab active">
+                    <div class="product-card">
+                        <div class="product-image gpu">
+                            <img src="assets/images/componentes/rtx_4090.jpg" alt="RTX 4090" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00ff88?text=RTX+4090'">
+                        </div>
+                        <h4>NVIDIA RTX 4090</h4>
+                        <p>24GB GDDR6X</p>
+                        <span class="price">Q 19,500.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image gpu">
+                            <img src="assets/images/componentes/rtx_4080.jpg" alt="RTX 4080" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00ff88?text=RTX+4080'">
+                        </div>
+                        <h4>NVIDIA RTX 4080</h4>
+                        <p>16GB GDDR6X</p>
+                        <span class="price">Q 9,350.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image gpu">
+                            <img src="assets/images/componentes/rtx_4070.jpg" alt="RTX 4070" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/00ff88?text=RTX+4070'">
+                        </div>
+                        <h4>NVIDIA RTX 4070</h4>
+                        <p>12GB GDDR6</p>
+                        <span class="price">Q 5,450.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image gpu">
+                            <img src="assets/images/componentes/rx_7900.jpg" alt="RX 7900" onerror="this.src='https://via.placeholder.com/400x300/1a1a2e/ff6b35?text=RADEON+RX7900'">
+                        </div>
+                        <h4>AMD Radeon RX 7900</h4>
+                        <p>24GB GDDR6</p>
+                        <span class="price">Q 6,240.00</span>
+                    </div>
+                </div>
+
+                <!-- CPU -->
+                <div id="cpu" class="component-tab">
+                    <div class="product-card">
+                        <div class="product-image cpu">
+                            <img src="assets/images/componentes/i9_13900k.jpg" alt="i9-13900K" onerror="this.src='https://via.placeholder.com/400x300/121217/00d4ff?text=i9-13900K'">
+                        </div>
+                        <h4>Intel Core i9-13900K</h4>
+                        <p>24 Cores/32 Threads</p>
+                        <span class="price">Q 4,600.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image cpu">
+                            <img src="assets/images/componentes/i7_13700k.jpg" alt="i7-13700K" onerror="this.src='https://via.placeholder.com/400x300/121217/00d4ff?text=i7-13700K'">
+                        </div>
+                        <h4>Intel Core i7-13700K</h4>
+                        <p>16 Cores/24 Threads</p>
+                        <span class="price">Q 3,275.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image cpu">
+                            <img src="assets/images/componentes/ryzen9.jpg" alt="Ryzen 9" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=Ryzen+9'">
+                        </div>
+                        <h4>AMD Ryzen 9 7950X</h4>
+                        <p>16 Cores/32 Threads</p>
+                        <span class="price">Q 4,289.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image cpu">
+                            <img src="assets/images/componentes/ryzen7.jpg" alt="Ryzen 7" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=Ryzen+7'">
+                        </div>
+                        <h4>AMD Ryzen 7 7700X</h4>
+                        <p>8 Cores/16 Threads</p>
+                        <span class="price">Q 2,340.00</span>
+                    </div>
+                </div>
+
+                <!-- RAM -->
+                <div id="ram" class="component-tab">
+                    <div class="product-card">
+                        <div class="product-image ram">
+                            <img src="assets/images/componentes/ram_64gb_ddr5.jpg" alt="64GB DDR5" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=64GB+DDR5'">
+                        </div>
+                        <h4>DDR5 64GB (2x32GB)</h4>
+                        <p>6000MHz RGB</p>
+                        <span class="price">Q 3,120.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image ram">
+                            <img src="assets/images/componentes/ram_32gb_ddr5.jpg" alt="32GB DDR5" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=32GB+DDR5'">
+                        </div>
+                        <h4>DDR5 32GB (2x16GB)</h4>
+                        <p>5600MHz RGB</p>
+                        <span class="price">Q 1,560.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image ram">
+                            <img src="assets/images/componentes/ram_16gb_ddr5.jpg" alt="16GB DDR5" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=16GB+DDR5'">
+                        </div>
+                        <h4>DDR5 16GB (2x8GB)</h4>
+                        <p>5200MHz</p>
+                        <span class="price">Q 780.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image ram">
+                            <img src="assets/images/componentes/ram_32gb_ddr4.jpg" alt="32GB DDR4" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=32GB+DDR4'">
+                        </div>
+                        <h4>DDR4 32GB (2x16GB)</h4>
+                        <p>3600MHz RGB</p>
+                        <span class="price">Q 1,010.00</span>
+                    </div>
+                </div>
+
+                <!-- PSU -->
+                <div id="psu" class="component-tab">
+                    <div class="product-card">
+                        <div class="product-image psu">
+                            <img src="assets/images/componentes/psu_1200w.jpg" alt="PSU 1200W" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=PSU+1200W'">
+                        </div>
+                        <h4>Modular 1200W 80+ Platinum</h4>
+                        <p>Certificada 80+ Platinum</p>
+                        <span class="price">Q 1,950.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image psu">
+                            <img src="assets/images/componentes/psu_1000w.jpg" alt="PSU 1000W" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=PSU+1000W'">
+                        </div>
+                        <h4>Modular 1000W 80+ Gold</h4>
+                        <p>Certificada 80+ Gold</p>
+                        <span class="price">Q 1,400.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image psu">
+                            <img src="assets/images/componentes/psu_850w.jpg" alt="PSU 850W" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=PSU+850W'">
+                        </div>
+                        <h4>Modular 850W 80+ Gold</h4>
+                        <p>Certificada 80+ Gold</p>
+                        <span class="price">Q 1,170.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image psu">
+                            <img src="assets/images/componentes/psu_750w.jpg" alt="PSU 750W" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=PSU+750W'">
+                        </div>
+                        <h4>Modular 750W 80+ Bronze</h4>
+                        <p>Certificada 80+ Bronze</p>
+                        <span class="price">Q 780.00</span>
+                    </div>
+                </div>
+
+                <!-- Storage -->
+                <div id="storage" class="component-tab">
+                    <div class="product-card">
+                        <div class="product-image storage">
+                            <img src="assets/images/componentes/nvme_4tb.jpg" alt="4TB NVMe" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=4TB+NVMe'">
+                        </div>
+                        <h4>SSD NVMe 4TB PCIe 5.0</h4>
+                        <p>7,400 MB/s</p>
+                        <span class="price">Q 3,900.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image storage">
+                            <img src="assets/images/componentes/nvme_2tb.jpg" alt="2TB NVMe" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=2TB+NVMe'">
+                        </div>
+                        <h4>SSD NVMe 2TB PCIe 5.0</h4>
+                        <p>7,400 MB/s</p>
+                        <span class="price">Q 1,950.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image storage">
+                            <img src="assets/images/componentes/nvme_1tb.jpg" alt="1TB NVMe" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=1TB+NVMe'">
+                        </div>
+                        <h4>SSD NVMe 1TB PCIe 4.0</h4>
+                        <p>4,500 MB/s</p>
+                        <span class="price">Q 780.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image storage">
+                            <img src="assets/images/componentes/hdd_4tb.jpg" alt="4TB HDD" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=4TB+HDD'">
+                        </div>
+                        <h4>HDD 4TB 7200 RPM</h4>
+                        <p>Para almacenamiento</p>
+                        <span class="price">Q 620.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACCESORIOS GAMER -->
+        <section id="accesorios" class="content-section">
+            <div class="section-header">
+                <h2>ACCESORIOS GAMER</h2>
+                <p>Periféricos de calidad premium</p>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-tab="teclados">Teclados</button>
+                <button class="sub-tab" data-tab="ratones">Ratones</button>
+                <button class="sub-tab" data-tab="auriculares">Auriculares</button>
+                <button class="sub-tab" data-tab="monitores">Monitores</button>
+                <button class="sub-tab" data-tab="otros">Otros</button>
+            </div>
+
+            <div class="accessories-grid">
+                <!-- Teclados -->
+                <div id="teclados" class="accessory-tab active">
+                    <div class="product-card">
+                        <div class="product-image keyboard">
+                            <img src="assets/images/accesorios/teclado_rgb.jpg" alt="Teclado RGB" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=TECLADO+RGB'">
+                        </div>
+                        <h4>Teclado Mecánico RGB</h4>
+                        <p>Switches Mecanicos</p>
+                        <span class="price">Q 1,250.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image keyboard">
+                            <img src="assets/images/accesorios/teclado_pro.jpg" alt="Teclado Pro" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=TECLADO+PRO'">
+                        </div>
+                        <h4>Teclado Pro Inalámbrico</h4>
+                        <p>Batería 72 horas</p>
+                        <span class="price">Q 1,010.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image keyboard">
+                            <img src="assets/images/accesorios/teclado_elite.jpg" alt="Teclado Elite" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=TECLADO+ELITE'">
+                        </div>
+                        <h4>Teclado Mecánico Elite</h4>
+                        <p>Aluminio + RGB</p>
+                        <span class="price">Q 1,560.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image keyboard">
+                            <img src="assets/images/accesorios/teclado_compacto.jpg" alt="Teclado Compacto" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=TECLADO+MINI'">
+                        </div>
+                        <h4>Teclado Gaming Compacto</h4>
+                        <p>75% Tamaño</p>
+                        <span class="price">Q 780.00</span>
+                    </div>
+                </div>
+
+                <!-- Ratones -->
+                <div id="ratones" class="accessory-tab">
+                    <div class="product-card">
+                        <div class="product-image mouse">
+                            <img src="assets/images/accesorios/raton_ultra.jpg" alt="Ratón Ultra" onerror="this.src='https://via.placeholder.com/400x300/121217/79c0ff?text=RATON+ULTRA'">
+                        </div>
+                        <h4>Ratón Gamer Ultra</h4>
+                        <p>16,000 DPI</p>
+                        <span class="price">Q 700.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image mouse">
+                            <img src="assets/images/accesorios/raton_pro.jpg" alt="Ratón Pro" onerror="this.src='https://via.placeholder.com/400x300/121217/79c0ff?text=RATON+PRO'">
+                        </div>
+                        <h4>Ratón Pro Inalámbrico</h4>
+                        <p>Peso ultra ligero</p>
+                        <span class="price">Q 620.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image mouse">
+                            <img src="assets/images/accesorios/raton_elite.jpg" alt="Ratón Elite" onerror="this.src='https://via.placeholder.com/400x300/121217/79c0ff?text=RATON+ELITE'">
+                        </div>
+                        <h4>Ratón Gamer Elite</h4>
+                        <p>RGB + 6 botones</p>
+                        <span class="price">Q 930.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image mouse">
+                            <img src="assets/images/accesorios/raton_classic.jpg" alt="Ratón Classic" onerror="this.src='https://via.placeholder.com/400x300/121217/79c0ff?text=RATON+CLASSIC'">
+                        </div>
+                        <h4>Ratón Classic Gaming</h4>
+                        <p>Ergonómico</p>
+                        <span class="price">Q 470.00</span>
+                    </div>
+                </div>
+
+                <!-- Auriculares -->
+                <div id="auriculares" class="accessory-tab">
+                    <div class="product-card">
+                        <div class="product-image headset">
+                            <img src="assets/images/accesorios/headset_71.jpg" alt="Auriculares 7.1" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=HEADSET+7.1'">
+                        </div>
+                        <h4>Auriculares 7.1 Surround</h4>
+                        <p>Sonido envolvente</p>
+                        <span class="price">Q 1,400.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image headset">
+                            <img src="assets/images/accesorios/headset_pro.jpg" alt="Auriculares Pro" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=HEADSET+PRO'">
+                        </div>
+                        <h4>Auriculares Pro Gaming</h4>
+                        <p>Micrófono removible</p>
+                        <span class="price">Q 1,170.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image headset">
+                            <img src="assets/images/accesorios/headset_wireless.jpg" alt="Auriculares Wireless" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=HEADSET+WIRELESS'">
+                        </div>
+                        <h4>Auriculares Inalámbricos</h4>
+                        <p>Batería 30 horas</p>
+                        <span class="price">Q 1,560.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image headset">
+                            <img src="assets/images/accesorios/headset_stereo.jpg" alt="Auriculares Stereo" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=HEADSET+STEREO'">
+                        </div>
+                        <h4>Auriculares Stereo USB</h4>
+                        <p>Control de volumen</p>
+                        <span class="price">Q 780.00</span>
+                    </div>
+                </div>
+
+                <!-- Monitores -->
+                <div id="monitores" class="accessory-tab">
+                    <div class="product-card">
+                        <div class="product-image monitor">
+                            <img src="assets/images/accesorios/monitor_240hz.jpg" alt="Monitor 240Hz" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=MONITOR+240HZ'">
+                        </div>
+                        <h4>Monitor 240Hz 1440p</h4>
+                        <p>IPS Panel</p>
+                        <span class="price">Q 4,680.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image monitor">
+                            <img src="assets/images/accesorios/monitor_360hz.jpg" alt="Monitor 360Hz" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=MONITOR+360HZ'">
+                        </div>
+                        <h4>Monitor 360Hz 1080p</h4>
+                        <p>0.03ms Response</p>
+                        <span class="price">Q 6,240.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image monitor">
+                            <img src="assets/images/accesorios/monitor_4k.jpg" alt="Monitor 4K" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=MONITOR+4K'">
+                        </div>
+                        <h4>Monitor 4K 144Hz</h4>
+                        <p>HDR Premium</p>
+                        <span class="price">Q 5,460.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image monitor">
+                            <img src="assets/images/accesorios/monitor_dual.jpg" alt="Dual Monitor" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=DUAL+MONITOR'">
+                        </div>
+                        <h4>Pack Dual Monitor 144Hz</h4>
+                        <p>1440p x 2</p>
+                        <span class="price">Q 7,020.00</span>
+                    </div>
+                </div>
+
+                <!-- Otros -->
+                <div id="otros" class="accessory-tab">
+                    <div class="product-card">
+                        <div class="product-image otros">
+                            <img src="assets/images/accesorios/control_pro.jpg" alt="Control Pro" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=CONTROL+PRO'">
+                        </div>
+                        <h4>Control Gamer Pro</h4>
+                        <p>Compatible multiplataforma</p>
+                        <span class="price">Q 540.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image otros">
+                            <img src="assets/images/accesorios/mousepad_xl.jpg" alt="Mousepad XL" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=MOUSEPAD+XL'">
+                        </div>
+                        <h4>Mousepad XL RGB</h4>
+                        <p>900x400mm</p>
+                        <span class="price">Q 390.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image otros">
+                            <img src="assets/images/accesorios/silla_gamer.jpg" alt="Silla Gamer" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=SILLA+GAMER'">
+                        </div>
+                        <h4>Silla Gamer Premium</h4>
+                        <p>Ergonómica reclinable</p>
+                        <span class="price">Q 3,120.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image otros">
+                            <img src="assets/images/accesorios/microfono.jpg" alt="Micrófono" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=MICROFONO'">
+                        </div>
+                        <h4>Micrófono Condensador</h4>
+                        <p>Profesional USB</p>
+                        <span class="price">Q 1,090.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECARGAS DIGITALES -->
+        <section id="recargas" class="content-section">
+            <div class="section-header">
+                <h2>RECARGAS DIGITALES</h2>
+                <p>Fondos para tus plataformas favoritas</p>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-tab="steam">Steam</button>
+                <button class="sub-tab" data-tab="epic">Epic Games</button>
+                <button class="sub-tab" data-tab="playstation">PlayStation</button>
+                <button class="sub-tab" data-tab="xbox">Xbox</button>
+                <button class="sub-tab" data-tab="nintendo">Nintendo</button>
+            </div>
+
+            <div class="recargas-grid">
+                <!-- Steam -->
+                <div id="steam" class="recarga-tab active">
+                    <div class="product-card">
+                        <div class="product-image steam">
+                            <img src="assets/images/recargas/steam_10.jpg" alt="Steam $10" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=STEAM+$10'">
+                        </div>
+                        <h4>Tarjeta Steam $10</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 80.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image steam">
+                            <img src="assets/images/recargas/steam_25.jpg" alt="Steam $25" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=STEAM+$25'">
+                        </div>
+                        <h4>Tarjeta Steam $25</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 200.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image steam">
+                            <img src="assets/images/recargas/steam_50.jpg" alt="Steam $50" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=STEAM+$50'">
+                        </div>
+                        <h4>Tarjeta Steam $50</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 400.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image steam">
+                            <img src="assets/images/recargas/steam_100.jpg" alt="Steam $100" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=STEAM+$100'">
+                        </div>
+                        <h4>Tarjeta Steam $100</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 800.00</span>
+                    </div>
+                </div>
+
+                <!-- Epic Games -->
+                <div id="epic" class="recarga-tab">
+                    <div class="product-card">
+                        <div class="product-image epic">
+                            <img src="assets/images/recargas/epic_10.jpg" alt="Epic Games $10" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=EPIC+$10'">
+                        </div>
+                        <h4>Epic Games $10</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 80.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image epic">
+                            <img src="assets/images/recargas/epic_25.jpg" alt="Epic Games $25" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=EPIC+$25'">
+                        </div>
+                        <h4>Epic Games $25</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 200.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image epic">
+                            <img src="assets/images/recargas/epic_50.jpg" alt="Epic Games $50" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=EPIC+$50'">
+                        </div>
+                        <h4>Epic Games $50</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 400.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image epic">
+                            <img src="assets/images/recargas/epic_100.jpg" alt="Epic Games $100" onerror="this.src='https://via.placeholder.com/400x300/121217/8957e5?text=EPIC+$100'">
+                        </div>
+                        <h4>Epic Games $100</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 800.00</span>
+                    </div>
+                </div>
+
+                <!-- PlayStation -->
+                <div id="playstation" class="recarga-tab">
+                    <div class="product-card">
+                        <div class="product-image playstation">
+                            <img src="assets/images/recargas/psn_15.jpg" alt="PSN $15" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=PSN+$15'">
+                        </div>
+                        <h4>PSN $15</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 120.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image playstation">
+                            <img src="assets/images/recargas/psn_30.jpg" alt="PSN $30" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=PSN+$30'">
+                        </div>
+                        <h4>PSN $30</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 240.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image playstation">
+                            <img src="assets/images/recargas/psn_60.jpg" alt="PSN $60" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=PSN+$60'">
+                        </div>
+                        <h4>PSN $60</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 480.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image playstation">
+                            <img src="assets/images/recargas/psn_100.jpg" alt="PSN $100" onerror="this.src='https://via.placeholder.com/400x300/121217/58a6ff?text=PSN+$100'">
+                        </div>
+                        <h4>PSN $100</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 800.00</span>
+                    </div>
+                </div>
+
+                <!-- Xbox -->
+                <div id="xbox" class="recarga-tab">
+                    <div class="product-card">
+                        <div class="product-image xbox">
+                            <img src="assets/images/recargas/xbox_10.jpg" alt="Xbox $10" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=XBOX+$10'">
+                        </div>
+                        <h4>Xbox Game Pass $10</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 80.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image xbox">
+                            <img src="assets/images/recargas/xbox_25.jpg" alt="Xbox $25" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=XBOX+$25'">
+                        </div>
+                        <h4>Xbox Game Pass $25</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 200.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image xbox">
+                            <img src="assets/images/recargas/xbox_50.jpg" alt="Xbox $50" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=XBOX+$50'">
+                        </div>
+                        <h4>Xbox Live $50</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 400.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image xbox">
+                            <img src="assets/images/recargas/xbox_100.jpg" alt="Xbox $100" onerror="this.src='https://via.placeholder.com/400x300/121217/56d364?text=XBOX+$100'">
+                        </div>
+                        <h4>Xbox Live $100</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 800.00</span>
+                    </div>
+                </div>
+
+                <!-- Nintendo -->
+                <div id="nintendo" class="recarga-tab">
+                    <div class="product-card">
+                        <div class="product-image nintendo">
+                            <img src="assets/images/recargas/nintendo_15.jpg" alt="Nintendo $15" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=NINTENDO+$15'">
+                        </div>
+                        <h4>Nintendo eShop $15</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 120.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image nintendo">
+                            <img src="assets/images/recargas/nintendo_35.jpg" alt="Nintendo $35" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=NINTENDO+$35'">
+                        </div>
+                        <h4>Nintendo eShop $35</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 280.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image nintendo">
+                            <img src="assets/images/recargas/nintendo_70.jpg" alt="Nintendo $70" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=NINTENDO+$70'">
+                        </div>
+                        <h4>Nintendo eShop $70</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 560.00</span>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image nintendo">
+                            <img src="assets/images/recargas/nintendo_140.jpg" alt="Nintendo $140" onerror="this.src='https://via.placeholder.com/400x300/121217/ff3366?text=NINTENDO+$140'">
+                        </div>
+                        <h4>Nintendo eShop $140</h4>
+                        <p>Entrega instantánea</p>
+                        <span class="price">Q 1,120.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TORNEOS -->
+        <section id="torneos" class="content-section">
+            <div class="section-header">
+                <h2>TORNEOS DE VIDEOJUEGOS</h2>
+                <p>Compite y gana premios increíbles</p>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-tab="activos">Torneos Activos</button>
+                <button class="sub-tab" data-tab="proximos">Próximos Torneos</button>
+                <button class="sub-tab" data-tab="resultados">Resultados</button>
+            </div>
+
+            <!-- Torneos Activos -->
+            <div id="activos" class="torneo-tab active">
+                <div class="torneos-container">
+                    <div class="torneo-card pulse">
+                        <div class="torneo-header">
+                            <h3>🏆 VALORANT CHAMPIONSHIP 2026</h3>
+                            <span class="status active">EN VIVO</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $50,000</p>
+                            <p><strong>Equipos:</strong> 32 equipos</p>
+                            <p><strong>Rondas:</strong> Grupos + Playoffs</p>
+                            <p><strong>Plataforma:</strong> Valorant</p>
+                            <button class="btn-register">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="torneo-card bounce">
+                        <div class="torneo-header">
+                            <h3>🎮 COUNTER-STRIKE 2 FINALS</h3>
+                            <span class="status active">EN VIVO</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $100,000</p>
+                            <p><strong>Equipos:</strong> 16 equipos</p>
+                            <p><strong>Rondas:</strong> Eliminación simple</p>
+                            <p><strong>Plataforma:</strong> Counter-Strike 2</p>
+                            <button class="btn-register">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="torneo-card pulse">
+                        <div class="torneo-header">
+                            <h3>🌟 LEAGUE OF LEGENDS MEGA TORNEO</h3>
+                            <span class="status active">EN VIVO</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $75,000</p>
+                            <p><strong>Equipos:</strong> 24 equipos</p>
+                            <p><strong>Rondas:</strong> Fase de Grupos</p>
+                            <p><strong>Plataforma:</strong> League of Legends</p>
+                            <button class="btn-register">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos Torneos -->
+            <div id="proximos" class="torneo-tab">
+                <div class="torneos-container">
+                    <div class="torneo-card">
+                        <div class="torneo-header">
+                            <h3>⚡ DOTA 2 INVITATIONAL</h3>
+                            <span class="status upcoming">Próximo: 15 Jun</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $60,000</p>
+                            <p><strong>Equipos:</strong> 12 equipos</p>
+                            <p><strong>Registro:</strong> Abierto</p>
+                            <p><strong>Plataforma:</strong> Dota 2</p>
+                            <button class="btn-register">Registrarse</button>
+                        </div>
+                    </div>
+                    <div class="torneo-card">
+                        <div class="torneo-header">
+                            <h3>🎯 APEX LEGENDS OPEN</h3>
+                            <span class="status upcoming">Próximo: 22 Jun</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $35,000</p>
+                            <p><strong>Equipos:</strong> 30 equipos</p>
+                            <p><strong>Registro:</strong> Abierto</p>
+                            <p><strong>Plataforma:</strong> Apex Legends</p>
+                            <button class="btn-register">Registrarse</button>
+                        </div>
+                    </div>
+                    <div class="torneo-card">
+                        <div class="torneo-header">
+                            <h3>🏅 OVERWATCH 2 CHAMPIONSHIP</h3>
+                            <span class="status upcoming">Próximo: 28 Jun</span>
+                        </div>
+                        <div class="torneo-details">
+                            <p><strong>Premio:</strong> $45,000</p>
+                            <p><strong>Equipos:</strong> 20 equipos</p>
+                            <p><strong>Registro:</strong> Limitado</p>
+                            <p><strong>Plataforma:</strong> Overwatch 2</p>
+                            <button class="btn-register">Registrarse</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div id="resultados" class="torneo-tab">
+                <div class="resultados-container">
+                    <div class="resultado-card">
+                        <h3>🏆 FORTNITE WORLD CUP 2026</h3>
+                        <div class="resultado">
+                            <p><strong>1er Lugar:</strong> Team Dragon - $200,000</p>
+                            <p><strong>2do Lugar:</strong> Phoenix Rising - $100,000</p>
+                            <p><strong>3er Lugar:</strong> Cosmic Heroes - $50,000</p>
+                        </div>
+                    </div>
+                    <div class="resultado-card">
+                        <h3>🎮 RAINBOW SIX SIEGE PRO LEAGUE</h3>
+                        <div class="resultado">
+                            <p><strong>1er Lugar:</strong> Elite Squad - $80,000</p>
+                            <p><strong>2do Lugar:</strong> Shadow Force - $40,000</p>
+                            <p><strong>3er Lugar:</strong> Tactical Masters - $20,000</p>
+                        </div>
+                    </div>
+                    <div class="resultado-card">
+                        <h3>⚔️ TEKKEN 8 FIGHTING CHAMPIONSHIP</h3>
+                        <div class="resultado">
+                            <p><strong>1er Lugar:</strong> Master Tekken - $30,000</p>
+                            <p><strong>2do Lugar:</strong> Fight Kings - $15,000</p>
+                            <p><strong>3er Lugar:</strong> Combat Legends - $7,500</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS PROFESIONALES -->
+        <section id="servicios" class="content-section">
+            <div class="section-header">
+                <h2>SERVICIOS DE INGENIERÍA</h2>
+                <p>Soporte especializado y modding de alto rendimiento</p>
+            </div>
+            <div class="torneos-container">
+                <div class="torneo-card pulse">
+                    <div class="torneo-header">
+                        <h3>🔧 ENSAMBLAJE PROFESIONAL</h3>
+                        <span class="status active">Disponible</span>
+                    </div>
+                    <div class="torneo-details">
+                        <p>Armado de PC a medida con gestión de cables impecable y optimización de flujo de aire.</p>
+                        <p><strong>Costo:</strong> Desde Q 500.00</p>
+                        <button class="btn-register">Solicitar Cotización</button>
+                    </div>
+                </div>
+                <div class="torneo-card">
+                    <div class="torneo-header">
+                        <h3>💧 REFRIGERACIÓN LÍQUIDA (CUSTOM LOOP)</h3>
+                        <span class="status active">Disponible</span>
+                    </div>
+                    <div class="torneo-details">
+                        <p>Diseño e instalación de circuitos de refrigeración líquida personalizados (Tubos rígidos y blandos).</p>
+                        <p><strong>Costo:</strong> Desde Q 1,200.00</p>
+                        <button class="btn-register">Agendar Diseño</button>
+                    </div>
+                </div>
+                <div class="torneo-card bounce">
+                    <div class="torneo-header">
+                        <h3>⚡ MANTENIMIENTO Y OVERCLOCKING</h3>
+                        <span class="status active">Disponible</span>
+                    </div>
+                    <div class="torneo-details">
+                        <p>Limpieza profunda, cambio de pasta térmica extrema y pruebas de estrés para tu equipo.</p>
+                        <p><strong>Costo:</strong> Desde Q 350.00</p>
+                        <button class="btn-register">Reservar Cita</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOPORTE TÉCNICO -->
+        <section id="soporte" class="content-section">
+            <div class="section-header">
+                <h2>SOPORTE TÉCNICO</h2>
+                <p>Estamos aquí para ayudarte</p>
+            </div>
+
+            <div class="sub-tabs">
+                <button class="sub-tab active" data-tab="faq">Preguntas Frecuentes</button>
+                <button class="sub-tab" data-tab="problemas">Problemas Técnicos</button>
+                <button class="sub-tab" data-tab="garantia">Garantía</button>
+                <button class="sub-tab" data-tab="contacto">Contacto</button>
+            </div>
+
+            <!-- FAQ -->
+            <div id="faq" class="soporte-tab active">
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <h4>¿Cómo registrarse en un torneo?</h4>
+                        <p>Debes crear una cuenta en HYPIXEL, ir a la sección de torneos, seleccionar el que desees y completar el formulario de registro. Se confirmará tu participación vía email.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>¿Cuál es el tiempo de entrega de componentes?</h4>
+                        <p>Los componentes se envían dentro de 2-3 días hábiles. Las recargas digitales se entregan instantáneamente después de confirmar el pago.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>¿Ofrecen garantía en los productos?</h4>
+                        <p>Sí, todos los componentes incluyen garantía de 2 años. Los accesorios tienen garantía de 1 año. Consulta nuestros términos para más detalles.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>¿Puedo cambiar una compra?</h4>
+                        <p>Sí, tienes 30 días para cambiar o devolver productos sin abrir. El producto debe estar en perfectas condiciones.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>¿Qué métodos de pago aceptan?</h4>
+                        <p>Aceptamos tarjetas de crédito, débito, transferencia bancaria y billeteras digitales. Todos los pagos son seguros y cifrados.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4>¿Cómo contactar al soporte?</h4>
+                        <p>Puedes contactarnos por email, chat en vivo, teléfono o redes sociales. Estamos disponibles 24/7 para ayudarte.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problemas Técnicos -->
+            <div id="problemas" class="soporte-tab">
+                <div class="problemas-container">
+                    <div class="problema-card">
+                        <h4>❌ Problema: Mi PC no enciende</h4>
+                        <div class="solucion">
+                            <p><strong>Soluciones:</strong></p>
+                            <ul>
+                                <li>Verifica que la fuente esté conectada correctamente</li>
+                                <li>Revisa que el cable de poder esté conectado</li>
+                                <li>Intenta presionar el botón de reset en la motherboard</li>
+                                <li>Si persiste, contacta a nuestro soporte técnico</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="problema-card">
+                        <h4>❌ Problema: Bajo rendimiento en juegos</h4>
+                        <div class="solucion">
+                            <p><strong>Soluciones:</strong></p>
+                            <ul>
+                                <li>Actualiza los drivers de tu tarjeta gráfica</li>
+                                <li>Reduce la calidad gráfica en los juegos</li>
+                                <li>Cierra programas en background</li>
+                                <li>Verifica la temperatura de tu PC</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="problema-card">
+                        <h4>❌ Problema: Ruido en los auriculares</h4>
+                        <div class="solucion">
+                            <p><strong>Soluciones:</strong></p>
+                            <ul>
+                                <li>Verifica las conexiones de audio</li>
+                                <li>Actualiza los drivers de sonido</li>
+                                <li>Limpia los contactos de audio</li>
+                                <li>Contacta a soporte para reemplazo</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="problema-card">
+                        <h4>❌ Problema: Monitor no detectado</h4>
+                        <div class="solucion">
+                            <p><strong>Soluciones:</strong></p>
+                            <ul>
+                                <li>Reinicia tu PC</li>
+                                <li>Verifica todas las conexiones</li>
+                                <li>Prueba con otro cable HDMI/DP</li>
+                                <li>Actualiza drivers de GPU</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garantía -->
+            <div id="garantia" class="soporte-tab">
+                <div class="garantia-container">
+                    <div class="garantia-info">
+                        <h3>POLÍTICA DE GARANTÍA</h3>
+                        <div class="garantia-item">
+                            <h4>✅ Componentes de PC</h4>
+                            <p>Garantía de 2 años desde la fecha de compra. Cubre defectos de fabricación y fallas técnicas. No cubre daños por mal uso.</p>
+                        </div>
+                        <div class="garantia-item">
+                            <h4>✅ Accesorios Gamer</h4>
+                            <p>Garantía de 1 año. Incluye reparación o reemplazo por defectos de fábrica. Desgaste normal no está cubierto.</p>
+                        </div>
+                        <div class="garantia-item">
+                            <h4>✅ Recargas Digitales</h4>
+                            <p>Garantía de devolución de 7 días si el código no funciona. Los fondos se reembolsarán a tu cuenta.</p>
+                        </div>
+                        <div class="garantia-item">
+                            <h4>✅ Proceso de Garantía</h4>
+                            <p>1. Contacta a soporte con prueba de compra<br>2. Describe el problema<br>3. Recibe instrucciones de envío<br>4. Envía el producto<br>5. Recibe reparación o reemplazo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacto -->
+            <div id="contacto" class="soporte-tab">
+                <div class="contacto-container">
+                    <h3>FORMAS DE CONTACTO</h3>
+                    <div class="contacto-grid">
+                        <div class="contacto-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>EMAIL</h4>
+                            <p>soporte@hypixel.com</p>
+                            <small>Respuesta en 24 horas</small>
+                        </div>
+                        <div class="contacto-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>TELÉFONO</h4>
+                            <p>+1 (800) HYPIXEL</p>
+                            <small>24/7 disponible</small>
+                        </div>
+                        <div class="contacto-card">
+                            <i class="fas fa-comments"></i>
+                            <h4>CHAT EN VIVO</h4>
+                            <p>Chat.hypixel.com</p>
+                            <small>Disponible 24/7</small>
+                        </div>
+                        <div class="contacto-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>UBICACIÓN</h4>
+                            <p>Avenida Principal 123</p>
+                            <small>Sede Principal</small>
+                        </div>
+                        <div class="contacto-card">
+                            <i class="fab fa-discord"></i>
+                            <h4>DISCORD</h4>
+                            <p>discord.gg/hypixel</p>
+                            <small>Comunidad activa</small>
+                        </div>
+                        <div class="contacto-card">
+                            <i class="fab fa-twitter"></i>
+                            <h4>REDES SOCIALES</h4>
+                            <p>@HypixelOfficial</p>
+                            <small>Síguenos</small>
+                        </div>
+                    </div>
+
+                    <div class="contacto-form">
+                        <h3>Envíanos un mensaje</h3>
+                        <form>
+                            <input type="text" placeholder="Tu nombre" required>
+                            <input type="email" placeholder="Tu email" required>
+                            <input type="text" placeholder="Asunto" required>
+                            <textarea placeholder="Tu mensaje" rows="5" required></textarea>
+                            <button type="submit" class="btn-send">ENVIAR MENSAJE</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>HYPIXEL</h4>
+                <p>Tu tienda gamer de confianza desde 2020</p>
+            </div>
+            <div class="footer-section">
+                <h4>ENLACES RÁPIDOS</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#componentes">Componentes</a></li>
+                    <li><a href="#accesorios">Accesorios</a></li>
+                    <li><a href="#torneos">Torneos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>POLÍTICAS</h4>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Devoluciones</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>SÍGUENOS</h4>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-discord"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HYPIXEL - Todos los derechos reservados. 🎮</p>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem; color: #00d4ff;">Desarrollado por: Miguel Angel Poc Pop | Año: 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
