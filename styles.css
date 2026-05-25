@@ -204,11 +204,13 @@ html {
 }
 
 .developer-info {
-    font-size: 0.65rem;
-    color: var(--color-accent-green);
+    font-size: 0.95rem;
+    color: var(--color-accent-cyan);
+    font-weight: bold;
     letter-spacing: 1px;
-    margin-top: 0.3rem;
-    opacity: 0.8;
+    margin-top: 0.5rem;
+    opacity: 1;
+    text-shadow: 0 0 8px var(--color-accent-cyan);
 }
 
 @keyframes taglineFlicker {
